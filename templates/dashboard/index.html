@@ -1,0 +1,55 @@
+{% extends "partials/base.html" %}
+{% block content %}
+<div class="row g-3 mb-3">
+  <div class="col-12 col-md-3"><div class="card card-kpi"><div class="card-body"><div class="text-muted">Total Users</div><div class="display-6 fw-semibold">{{ kpis.total_users }}</div></div></div></div>
+  <div class="col-12 col-md-3"><div class="card card-kpi"><div class="card-body"><div class="text-muted">Total Partners</div><div class="display-6 fw-semibold">{{ kpis.total_partners }}</div></div></div></div>
+  <div class="col-12 col-md-3"><div class="card card-kpi"><div class="card-body"><div class="text-muted">Active Calls</div><div class="display-6 fw-semibold">{{ kpis.active_calls }}</div></div></div></div>
+  <div class="col-12 col-md-3"><div class="card card-kpi"><div class="card-body"><div class="text-muted">Pending Withdrawals</div><div class="display-6 fw-semibold">{{ kpis.pending_withdrawals }}</div><div class="small text-muted">Amount: ₹{{ kpis.pending_withdrawal_amount }}</div></div></div></div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-12 col-md-3"><div class="card card-kpi"><div class="card-body"><div class="text-muted">Total Earnings (Calls)</div><div class="h2 fw-semibold">₹{{ kpis.total_earnings }}</div><div class="small text-muted">Today: ₹{{ kpis.today_earnings }}</div></div></div></div>
+  <div class="col-12 col-md-3"><div class="card card-kpi"><div class="card-body"><div class="text-muted">Total Recharge</div><div class="h2 fw-semibold">₹{{ kpis.total_recharge }}</div></div></div></div>
+  <div class="col-12 col-md-3"><div class="card card-kpi"><div class="card-body"><div class="text-muted">Failed Payments</div><div class="h2 fw-semibold">{{ kpis.failed_payments }}</div></div></div></div>
+  <div class="col-12 col-md-3"><div class="card card-kpi"><div class="card-body"><div class="text-muted">Approved Partners</div><div class="h2 fw-semibold">{{ kpis.approved_partners }}</div></div></div></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-12 col-lg-6">
+    <div class="card card-kpi"><div class="card-body">
+      <div class="d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Daily Earnings</h5>
+        <span class="badge bg-brand">Last 7 days</span>
+      </div>
+      <canvas id="earningsChart" height="130"></canvas>
+    </div></div>
+  </div>
+  <div class="col-12 col-lg-6">
+    <div class="card card-kpi"><div class="card-body">
+      <div class="d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Calls per Day</h5>
+        <span class="badge bg-brand">Last 7 days</span>
+      </div>
+      <canvas id="callsChart" height="130"></canvas>
+    </div></div>
+  </div>
+</div>
+
+<script>
+  const labels = {{ chart.labels|safe }};
+  const earnings = {{ chart.earnings|safe }};
+  const calls = {{ chart.calls|safe }};
+
+  new Chart(document.getElementById('earningsChart'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: 'Earnings (₹)', data: earnings, borderColor: '#E8624A', backgroundColor: 'rgba(232,98,74,.15)', tension: .35, fill: true }]},
+    options: { responsive:true }
+  });
+
+  new Chart(document.getElementById('callsChart'), {
+    type: 'bar',
+    data: { labels, datasets: [{ label: 'Calls', data: calls, backgroundColor: 'rgba(232,98,74,.85)' }]},
+    options: { responsive:true }
+  });
+</script>
+{% endblock %}
